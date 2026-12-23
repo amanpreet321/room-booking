@@ -118,3 +118,26 @@ func TestAuditRecordsCannotChange(t *testing.T) {
 		t.Fatalf("got %d records, want 1", got)
 	}
 }
+
+func TestAuthSchema(t *testing.T) {
+	exec(t, "insert into app_user (id, email, name) values ('u1', 'u1@example.com', 'User One'), ('u2', 'u2@example.com', 'User Two')")
+	if got := count(t, "select count(*) from app_user where id in ('u1', 'u2') and username is null and session_version = 1 and disabled_at is null"); got != 2 {
+		t.Fatalf("got %d users with defaults, want 2", got)
+	}
+	exec(t, "update app_user set username = 'alice' where id = 'u1'")
+	refused(t, "update app_user set username = 'alice' where id = 'u2'", "app_user_username_key")
+	refused(t, "update app_user set username = 'Alice' where id = 'u2'", "app_user_username_check")
+	refused(t, "update app_user set username = '' where id = 'u2'", "app_user_username_check")
+	refused(t, "update app_user set session_version = 0 where id = 'u1'", "app_user_session_version_check")
+
+	exec(t, "insert into password_credentials (user_id, password_hash) values ('u1', 'hash1')")
+	exec(t, "insert into sessions (token, data, expiry) values ('tok1', '\\x0102', now() + interval '1 hour')")
+	exec(t, "insert into auth_attempts (scope, key, window_started_at, failures) values ('account', 'alice', now(), 1), ('ip', '2001:db8::/64', now(), 1)")
+	refused(t, "insert into auth_attempts (scope, key, window_started_at, failures) values ('email', 'a@b.c', now(), 1)", "auth_attempts_scope_check")
+	refused(t, "insert into auth_attempts (scope, key, window_started_at, failures) values ('account', 'bob', now(), -1)", "auth_attempts_failures_check")
+
+	exec(t, "delete from app_user where id = 'u1'")
+	if got := count(t, "select count(*) from password_credentials where user_id = 'u1'"); got != 0 {
+		t.Fatalf("got %d credentials after delete, want 0", got)
+	}
+}

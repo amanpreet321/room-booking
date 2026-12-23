@@ -14,7 +14,7 @@ globs: "internal/**/*.go, cmd/**/*.go, api/**"
 - Give a new user the role `employee` and grade 1. Never read a role or grade from the request.
 - There is no public sign-up. An admin makes password accounts.
 - Change the session token after each sign-in.
-- Limit password attempts to 5 in 15 minutes for each account, and also for each IP address.
+- Limit password attempts to 5 in 15 minutes for each account, and 50 in 15 minutes for each IP address (the /64 network for IPv6).
 - Show the same message for an unknown user and an incorrect password.
 - Read the user from the database for each request. Refuse a user that is disabled.
 - Set the cookie to `Secure`, `HttpOnly` and `SameSite=Lax`. Refuse state changes from other origins.

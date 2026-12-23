@@ -11,11 +11,14 @@ import (
 )
 
 type AppUser struct {
-	ID    string
-	Email string
-	Name  string
-	Role  string
-	Grade int32
+	ID             string
+	Email          string
+	Name           string
+	Role           string
+	Grade          int32
+	Username       *string
+	SessionVersion int32
+	DisabledAt     *time.Time
 }
 
 type AuditLog struct {
@@ -27,6 +30,14 @@ type AuditLog struct {
 	TargetID   string
 	Details    []byte
 	RequestID  *string
+}
+
+type AuthAttempt struct {
+	Scope           string
+	Key             string
+	WindowStartedAt time.Time
+	Failures        int32
+	BlockedUntil    *time.Time
 }
 
 type Booking struct {
@@ -66,6 +77,12 @@ type Identity struct {
 	CreatedAt time.Time
 }
 
+type PasswordCredential struct {
+	UserID       string
+	PasswordHash string
+	UpdatedAt    time.Time
+}
+
 type Room struct {
 	ID                uuid.UUID
 	FloorID           uuid.UUID
@@ -84,6 +101,12 @@ type Room struct {
 type RoomType struct {
 	Code string
 	Name string
+}
+
+type Session struct {
+	Token  string
+	Data   []byte
+	Expiry time.Time
 }
 
 type Tower struct {
