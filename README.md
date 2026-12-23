@@ -14,7 +14,9 @@ A platform where employees find, book, check in to and leave meeting rooms.
 Go, PostgreSQL, Python, React and TypeScript.
 
 ## Start the app
-You need Go 1.27, uv, Bun, make and Docker.
+You need Go 1.27, uv, Bun 1.5 or later, make and Docker.
+
+If you do not have Docker, set `TEST_DATABASE_URL` to an empty PostgreSQL server. `make test` then uses that server.
 
 ```bash
 make setup

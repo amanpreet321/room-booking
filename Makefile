@@ -16,6 +16,7 @@ help: ## Show the commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 16
 
 setup: ## Install the tools and packages
+	@bun -e 'if (!Bun.semver.satisfies(Bun.version, ">=1.5.0")) { console.error(`Bun $${Bun.version} is too old. Run: bun upgrade`); process.exit(1) }'
 	go mod download
 	GOBIN=$(BIN) go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_VERSION)
 	cd insights && uv sync --locked
