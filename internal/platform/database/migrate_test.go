@@ -68,15 +68,25 @@ func TestCopiesOfTheProgramCanMigrateTogether(t *testing.T) {
 }
 
 func TestDemoDataIsAddedOneTime(t *testing.T) {
-	if err := database.AddDemoData(t.Context(), log, pool); err != nil {
-		t.Fatal(err)
+	errs := make([]error, 4)
+	var wg sync.WaitGroup
+	for i := range errs {
+		wg.Go(func() { errs[i] = database.AddDemoData(t.Context(), log, pool) })
+	}
+	wg.Wait()
+	added := 0
+	for _, err := range errs {
+		if err == nil {
+			added++
+		} else if !strings.Contains(err.Error(), "already has 3 towers") {
+			t.Errorf("unclear error: %v", err)
+		}
+	}
+	if added != 1 {
+		t.Fatalf("the data was added %d times, want 1", added)
 	}
 	if towers, rooms := count(t, "select count(*) from towers"), count(t, "select count(*) from rooms"); towers != 3 || rooms != 90 {
 		t.Fatalf("got %d towers and %d rooms, want 3 and 90", towers, rooms)
-	}
-	err := database.AddDemoData(t.Context(), log, pool)
-	if err == nil || !strings.Contains(err.Error(), "already has 3 towers") {
-		t.Fatalf("the second run gave %v", err)
 	}
 }
 
@@ -99,6 +109,7 @@ func TestAuditRecordsCannotChange(t *testing.T) {
 		t.Fatal(err)
 	}
 	refused(t, "update audit_log set details = '{}'", "audit_log_no_change")
+	refused(t, "update audit_log set actor_id = null", "audit_log_no_change") // the user still exists
 	refused(t, "update audit_log set actor_id = null, action = 'nothing'", "audit_log_no_change")
 
 	// If the user is deleted, the record stays without the name of the user.

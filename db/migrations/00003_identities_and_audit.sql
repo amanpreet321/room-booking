@@ -29,8 +29,10 @@ create index audit_log_by_target on audit_log (target_type, target_id, occurred_
 -- +goose StatementBegin
 create function refuse_audit_change() returns trigger language plpgsql as $$
 begin
-  -- "on delete set null" for the actor is the only permitted change.
-  if new.actor_id is null and to_jsonb(new) - 'actor_id' = to_jsonb(old) - 'actor_id' then
+  -- The only permitted change: the user is deleted, and "on delete set null" removes the reference.
+  if new.actor_id is null
+     and not exists (select 1 from app_user where id = old.actor_id)
+     and to_jsonb(new) - 'actor_id' = to_jsonb(old) - 'actor_id' then
     return new;
   end if;
   raise exception 'An audit record cannot change' using errcode = '23514', constraint = 'audit_log_no_change';

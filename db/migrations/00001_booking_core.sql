@@ -132,5 +132,5 @@ end $$;
 -- +goose StatementEnd
 
 create trigger bookings_rules
-  before insert or update of room_id, attendee_count, starts_at, ends_at on bookings
+  before insert or update of room_id, organizer_id, attendee_count, starts_at, ends_at on bookings
   for each row execute function enforce_booking_rules();

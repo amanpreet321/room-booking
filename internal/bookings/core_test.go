@@ -268,6 +268,13 @@ func TestAT32_GradeSetsTheMaximumTimeForAWarRoom(t *testing.T) {
 	}
 }
 
+func TestAT32_NewOrganizerMustObeyTheirOwnLimit(t *testing.T) {
+	at := clock(t)
+	id := book(t, booking("g28", "F2-A", at(60), at(14*day)))
+	_, err := db.Exec(t.Context(), "update bookings set organizer_id = 'u1' where id = $1", id)
+	refused(t, err, "booking_maximum_time")
+}
+
 func TestGradeBelowTheFirstLimitCannotBook(t *testing.T) {
 	at := clock(t)
 	exec(t, "update booking_limits set min_grade = 25 where room_type = 'training'")

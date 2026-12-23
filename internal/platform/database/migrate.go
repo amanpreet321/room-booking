@@ -49,6 +49,10 @@ func AddDemoData(ctx context.Context, log *slog.Logger, pool *pgxpool.Pool) erro
 		return err
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
+	// A second copy of this command waits here, and then finds the towers of the first copy.
+	if _, err := tx.Exec(ctx, "lock table towers in exclusive mode"); err != nil {
+		return err
+	}
 	var towers int
 	if err := tx.QueryRow(ctx, "select count(*) from towers").Scan(&towers); err != nil {
 		return err
