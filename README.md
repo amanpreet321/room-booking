@@ -2,7 +2,7 @@
 
 A platform where employees find, book, check in to and leave meeting rooms.
 
-**Status:** design complete. The app is not built yet. See [the tasks](docs/TASKS.md).
+**Status:** in development. See [the tasks](docs/TASKS.md).
 
 ## The interesting parts
 - PostgreSQL makes a double booking impossible, also when 20 people press "Book" at the same moment.
@@ -12,6 +12,16 @@ A platform where employees find, book, check in to and leave meeting rooms.
 
 ## Technology
 Go, PostgreSQL, Python, React and TypeScript.
+
+## Start the app
+You need Go 1.27, uv, Bun, make and Docker.
+
+```bash
+make setup
+make dev
+```
+
+Then open http://localhost:5173.
 
 ## Documents
 | Document | Contents |

@@ -1,0 +1,27 @@
+[project]
+name = "insights"
+version = "0.1.0"
+description = "Sample data, room use reports and a demand forecast"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+insights = "insights.cli:main"
+
+[dependency-groups]
+dev = ["mypy", "pytest>=9.2", "ruff>=0.17.8"]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ANN", "B", "E", "F", "I", "RUF", "S", "SIM", "UP"]
+per-file-ignores = { "tests/**" = ["S101"] }
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
