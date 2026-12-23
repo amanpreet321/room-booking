@@ -18,6 +18,7 @@ You need Go 1.27, uv, Bun, make and Docker.
 
 ```bash
 make setup
+make demo-data
 make dev
 ```
 
