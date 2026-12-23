@@ -5,7 +5,7 @@ Do the tasks in this order. Do one task in each session. `/build-task` marks the
 ## Stage 1: Base
 
 - [x] **T00 Repository.** Make the folders in `docs/SYSTEM-DESIGN.md` and the commands in `AGENTS.md`. Add a local PostgreSQL, `.env.example`, two health checks and JSON logs. Make sure that the pipeline passes with the new commands.
-- [ ] **T01 Database.** Change `db/reference/schema.sql` into migrations. Add tables for sign-in identities and the audit log. Copy the reference tests into `internal/bookings`. Tests: AT-01, AT-02, AT-07, AT-08, AT-09, AT-32.
+- [x] **T01 Database.** Change `db/reference/schema.sql` into migrations. Add tables for sign-in identities and the audit log. Copy the reference tests into `internal/bookings`. Tests: AT-01, AT-02, AT-07, AT-08, AT-09, AT-32.
 - [ ] **T02 Password sign-in, roles and grades.** Add sessions, passwords, three roles, attempt limits and `create-admin`. Tests: AT-22, AT-23, AT-24, AT-25.
 - [ ] **T03 Google sign-in.** Add Google with the allow list. Use a test provider in the pipeline. Tests: AT-21, AT-33.
 

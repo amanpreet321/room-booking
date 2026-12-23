@@ -11,12 +11,13 @@ Task T00 makes these commands. Do not change their names.
 - Browser tests: `make test-browser`
 - Make code from SQL and OpenAPI: `make generate`
 - Apply migrations: `make migrate`
+- Add dummy rooms to the local database: `make demo-data`
 - Test one Go package: `go test ./internal/<package>`
 - Test one Python file: `cd insights && uv run pytest <path>`
 
 ## Architecture
 Read `docs/SYSTEM-DESIGN.md` before you plan a task.
-- `cmd/roombooking`: one Go program with the commands `serve`, `work`, `migrate` and `create-admin`.
+- `cmd/roombooking`: one Go program with the commands `serve`, `work`, `migrate`, `demo-data` and `create-admin`.
 - `internal/<module>`: `auth`, `rooms`, `bookings`, `notices`, `audit`, `insights` and `platform`.
 - `api/openapi.yaml`: the contract between Go and the screens.
 - `web`: React screens.

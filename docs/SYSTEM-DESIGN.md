@@ -50,7 +50,7 @@ flowchart TB
 ## 4. Folders
 
 ```text
-cmd/roombooking/     Go program: serve, work, migrate, create-admin
+cmd/roombooking/     Go program: serve, work, migrate, demo-data, create-admin
 internal/
   auth/              sessions, passwords, Google sign-in, roles
   rooms/             towers, floors, rooms and search

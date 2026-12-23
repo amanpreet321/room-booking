@@ -45,8 +45,13 @@ Status of all decisions: proposed. A person accepts them before T00.
 - **Reason:** A booking and its email job are in one transaction, so they cannot disagree.
 - **Examine again if:** The load test shows that the queue slows the bookings.
 
-## 9. Packages
-The versions are from 23 December 2026. Fix the exact versions in the lock files.
+## 9. Migrations only go forward
+- **Decision:** There are no "down" migrations. To go back, deploy the version of the app before this one.
+- **Reason:** A "down" migration can delete data, and people rarely test it.
+- **Worse:** Each migration must operate with the old version and the new version of the app.
+
+## 10. Packages
+The versions are from 23 December 2026. Fix the exact versions in the lock files. UUIDs come from the Go standard library.
 
 | Function | Package | Version |
 | --- | --- | --- |

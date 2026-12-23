@@ -9,6 +9,7 @@ import (
 	"net"
 	"os"
 	"os/signal"
+	"slices"
 	"syscall"
 
 	"github.com/amanpreet321/room-booking/internal/platform/config"
@@ -20,7 +21,9 @@ import (
 const usage = `Usage: roombooking <command>
 
 Commands:
-  serve   start the API
+  serve       start the API
+  migrate     apply the database migrations
+  demo-data   add dummy towers, floors and rooms to an empty database
 `
 
 var errUsage = errors.New("unknown command")
@@ -40,7 +43,7 @@ func main() {
 }
 
 func run(ctx context.Context, args []string, getenv func(string) string, out io.Writer) error {
-	if len(args) != 1 || args[0] != "serve" {
+	if len(args) != 1 || !slices.Contains([]string{"serve", "migrate", "demo-data"}, args[0]) {
 		return errUsage
 	}
 	cfg, err := config.Load(getenv)
@@ -53,6 +56,12 @@ func run(ctx context.Context, args []string, getenv func(string) string, out io.
 		return err
 	}
 	defer db.Close()
+	switch args[0] {
+	case "migrate":
+		return database.Migrate(ctx, log, db)
+	case "demo-data":
+		return database.AddDemoData(ctx, log, db)
+	}
 	listener, err := (&net.ListenConfig{}).Listen(ctx, "tcp", cfg.Address)
 	if err != nil {
 		return err
