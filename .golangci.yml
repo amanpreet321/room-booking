@@ -1,0 +1,11 @@
+version: "2"
+linters:
+  enable: [bodyclose, errorlint, gosec, noctx, revive, sloglint, unconvert, unparam]
+  settings:
+    errcheck:
+      exclude-functions: [fmt.Fprint, fmt.Fprintln]
+formatters:
+  enable: [gofmt, goimports]
+  settings:
+    goimports:
+      local-prefixes: [github.com/amanpreet321/room-booking]

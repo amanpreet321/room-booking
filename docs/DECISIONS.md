@@ -65,10 +65,11 @@ The versions are from 23 December 2026. Fix the exact versions in the lock files
 | PostgreSQL driver | psycopg | 3.3.11 |
 | Forecast | scikit-learn | 1.10.0 |
 | Load test | locust | 2.48.0 |
-| Checks | ruff, pytest | 0.17.8, 9.2.0 |
+| Checks | ruff, mypy, pytest | 0.17.8, current, 9.2.0 |
 | **Screens** | react with vite | 19.3.1, 8.4.5 |
 | Server data | @tanstack/react-query | 5.108.9 |
 | Components | daisyui with tailwindcss | 5.8.3, 4.3.5 |
 | Types from OpenAPI | openapi-typescript, openapi-fetch | 7.13.0, 0.17.0 |
+| Types and style | typescript, biome | 7.1.2, 2.6.12 |
 | Package tool | Bun | 1.5 |
 | Browser tests | @playwright/test | 1.66.1 |
